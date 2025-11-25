@@ -1,37 +1,48 @@
-int main() {
-    printf("U202342545\n");
-    
-    int matrix[2][2];
-    matrix[0][0] = 1;
-    matrix[0][1] = 2;
-    matrix[1][0] = 3;
-    matrix[1][1] = 4;
-    
-    // 打印矩阵
-    printf("%d", matrix[0][0]);
-    printf("%d", matrix[0][1]);
-    printf("%d", matrix[1][0]);
-    printf("%d", matrix[1][1]);
-    
-    // 矩阵加法
-    int sum = matrix[0][0] + matrix[1][1];
-    printf("%d", sum);
-    
-    // 条件判断
-    if (matrix[0][0] > 0 && matrix[1][1] > 0) {
-        printf("%d", 100);
-    }
-    
-    // 循环遍历
+const int k = 2;
+
+void fill(int a[], int n, int v) {
     int i = 0;
-    while (i < 2) {
-        int j = 0;
-        while (j < 2) {
-            printf("%d", matrix[i][j] * 2);
-            j = j + 1;
-        }
+    while (i < n) {
+        a[i] = v + i;
         i = i + 1;
     }
-    
+}
+
+int diag(int a[][2], int r) {
+    return a[0][0] + a[r-1][1];
+}
+
+int calc(int x, int y) {
+    return x * y - x;
+}
+
+int main() {
+    printf("%d\n", 202342545);
+
+    int a[3];
+    fill(a, 3, 5);
+    printf("%d\n", a[0] + a[2]);  
+
+    int b[2][2] = {{1, 2}, {3, 4}};
+    int d = diag(b, 2);
+    printf("%d\n", d);
+
+    int t = calc(6, 4);
+    printf("%d\n", t);
+
+    if (t > 10) {
+        printf("%d\n", t - 10);
+    } else {
+        printf("%d\n", 0);
+    }
+
+    int u = 1;
+    while (u <= 4) {
+        printf("%d\n", u);
+        u = u + 1;
+    }
+
+    printf("%d\n", k + b[1][0]);
+
     return 0;
 }

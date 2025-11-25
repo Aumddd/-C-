@@ -1,127 +1,48 @@
-int global_arr[2][3];
+const int k = 2;
 
-void init_array() {
+void fill(int a[], int n, int v) {
     int i = 0;
-    while (i < 2) {
-        int j = 0;
-        while (j < 3) {
-            global_arr[i][j] = i * 3 + j + 1;
-            j = j + 1;
-        }
+    while (i < n) {
+        a[i] = v + i;
         i = i + 1;
     }
 }
 
-int process_matrix(int arr[2][3], int threshold) {
-    int count = 0;
-    int i = 0;
-    while (i < 2) {
-        int j = 0;
-        while (j < 3) {
-            // 短路求值示例1：如果arr[i][j]为0，不会执行除法，避免除零错误
-            if (arr[i][j] == 0 || threshold / arr[i][j] > 0) {
-                count = count + 1;
-            }
-            j = j + 1;
-        }
-        i = i + 1;
-    }
-    return count;
+int diag(int a[][2], int r) {
+    return a[0][0] + a[r-1][1];
 }
 
-int complex_logic(int a, int b, int c) {
-    // 短路求值示例2：深层嵌套的逻辑表达式
-    if ((a > 0 && (b == 0 || c % b != 0)) || (a == 0 && b > c)) {
-        return 1;
-    } else {
-        return 0;
-    }
-}
-
-int factorial(int n) {
-    if (n <= 1) {
-        return 1;
-    } else {
-        return n * factorial(n - 1);
-    }
+int calc(int x, int y) {
+    return x * y - x;
 }
 
 int main() {
-    printf("U202342545\n");
-    
-    init_array();
-    
-    // 打印初始化的二维数组
-    int i = 0;
-    while (i < 2) {
-        int j = 0;
-        while (j < 3) {
-            printf("%d\n", global_arr[i][j]);
-            j = j + 1;
-        }
-        i = i + 1;
+    printf("%d\n", 202342545);
+
+    int a[3];
+    fill(a, 3, 5);
+    printf("%d\n", a[0] + a[2]);  
+
+    int b[2][2] = {{1, 2}, {3, 4}};
+    int d = diag(b, 2);
+    printf("%d\n", d);
+
+    int t = calc(6, 4);
+    printf("%d\n", t);
+
+    if (t > 10) {
+        printf("%d\n", t - 10);
+    } else {
+        printf("%d\n", 0);
     }
-    
-    // 测试短路求值1：避免除零
-    int test_arr[2][3];
-    test_arr[0][0] = 0;  // 这里会触发短路求值
-    test_arr[0][1] = 2;
-    test_arr[0][2] = 3;
-    test_arr[1][0] = 4;
-    test_arr[1][1] = 5;
-    test_arr[1][2] = 6;
-    
-    int result1 = process_matrix(test_arr, 10);
-    printf("%d", result1);
-    
-    // 测试短路求值2：复杂逻辑
-    int result2 = complex_logic(0, 0, 5);  // a==0, b==0 会触发短路
-    printf("%d\n", result2);
-    
-    int result3 = complex_logic(5, 0, 10); // b==0 会触发短路
-    printf("%d\n", result3);
-    
-    int result4 = complex_logic(3, 2, 5);
-    printf("%d\n", result4);
-    
-    // 递归函数调用
-    int fact_result = factorial(5);
-    printf("%d\n", fact_result);
-    
-    // 复杂的break和continue使用
-    int k = 0;
-    while (k < 10) {
-        if (k == 2) {
-            k = k + 1;
-            continue;  // 跳过2
-        }
-        // 短路求值示例3：在循环条件中使用
-        if (k > 5 && factorial(k) > 100) {
-            break;  // 当k>5时，如果阶乘大于100就退出
-        }
-        printf("%d\n", k);
-        k = k + 1;
+
+    int u = 1;
+    while (u <= 4) {
+        printf("%d\n", u);
+        u = u + 1;
     }
-    
-    // 多层嵌套的条件表达式
-    int x = 8, y = 3, z = 5;
-    if ((x > y && y < z) || (x % y == 0 && z * 2 > x) || (x + y > z && (y == 0 || x / y > 1))) {
-        printf("%d\n", 999);
-    }
-    
-    // 数组的数组操作
-    int multi_arr[2][2][2];
-    multi_arr[0][0][0] = 1;
-    multi_arr[0][0][1] = 2;
-    multi_arr[0][1][0] = 3;
-    multi_arr[0][1][1] = 4;
-    multi_arr[1][0][0] = 5;
-    multi_arr[1][0][1] = 6;
-    multi_arr[1][1][0] = 7;
-    multi_arr[1][1][1] = 8;
-    
-    printf("%d\n", multi_arr[1][0][1]);
-    printf("%d\n", multi_arr[1][1][0]);
-    
+
+    printf("%d\n", k + b[1][0]);
+
     return 0;
 }

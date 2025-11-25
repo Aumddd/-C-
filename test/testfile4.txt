@@ -1,21 +1,28 @@
+#include <stdio.h>
+
+void f()
+{
+    printf("%d\n", -1);
+    return 0;
+}
 int main() {
-    printf("U202342545\n");  
+    printf("202342545\n");
+    int ca = 2;
     int a = 5;
     int b = 3;
-    printf("%d", a + b);     
-    printf("%d", a * b);    
-    if (a > b) {
-        printf("%d", a);    
-    }
+    char c = "c";
+    printf("%d\n", a + b * ca);
+    printf("%d\n", (a * b) / +ca);
+
     int i = 0;
     while (i < 2) {
-        printf("%d", i);    
+        printf("%d\n", i);
         i = i + 1;
     }
-    printf("%d", 10);        
-    printf("%d", 20);        
-    printf("%d", 30);       
-    printf("%d", 40);        
-    printf("%d", 50);       
+    printf("%s\n", "char");
+    printf("%d\n", a >= b);
+    printf("%d\n", a % b);
+    printf("%d\n", a == 5);
+    f();
     return 0;
 }
