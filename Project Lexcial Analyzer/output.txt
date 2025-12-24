@@ -629,7 +629,6 @@ RBRACE }
 <Block>
 <FuncDef>
 INTTK int
-<FuncType>
 MAINTK main
 LPARENT (
 RPARENT )
@@ -1316,6 +1315,5 @@ SEMICN ;
 <Stmt>
 RBRACE }
 <Block>
-<FuncType>
 <MainFuncDef>
 <CompUnit>
