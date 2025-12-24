@@ -1,48 +1,109 @@
-const int k = 2;
+int global_status = 123;
+const int MAX_VAL = 123;
+int result_list1[1] = {12};
+int counter_var = 0;
+const int CONFIG_MATRIX[2][2] = {{1, 2}, {3, 4}};
+int uninit_val;
+int result_list2[3] = {5, 6, 7};
+const int DATA_SET[3] = {1, 2, 3};
+int buffer_a[3] = {4, 5, 6};
+int buffer_b[2][2] = {{1, 2}, {3, 4}};
+const int GRID_REF[2][2] = {{1, 2}, {3, 4}};
+void log(int a[]) {
+    printf("%d\n", a[0]);
+}
+int update_state() {
+    counter_var = counter_var + 1;
+    return 1;
+}
+void print_message() {
+    printf("this is nothing dude\n");
+}
+void output_v1(int a[]) {
+    printf("%d\n", a[0]);
+}
+void output_v2(int a[]) {
+    printf("%d\n", a[0] % 6);
+}
+int sum_elements(int a, int b) {
+    return a + b;
+}
+void clear_cache() {
+    return;
+}
+int main () {
+    int val_a = 5;
+    int val_b = 10;
+    int val_c = 0;
+    int val_d = 3;
+    int input_buf;
+    int temp_x;
 
-void fill(int a[], int n, int v) {
-    int i = 0;
-    while (i < n) {
-        a[i] = v + i;
-        i = i + 1;
+    const int flag_ok = 1;
+    int local_arr[2][2] = {{1, 2}, {3, 4}};
+    int local_list1[1] = {12};
+    int local_list2[3] = {5, 6, 7};
+    const int local_map[2][2] = {{1, 2}, {3, 4}};
+
+    printf("202342545\n");
+    
+    temp_x = +-+1;
+    sum_elements(2, 3);
+    { ; }
+    temp_x = -+-1;
+
+    output_v1(local_arr[1]);
+    output_v1(local_list1);
+    output_v1(local_list2);
+
+    output_v2(local_arr[0]);
+    output_v2(local_list1);
+
+    input_buf = getint();
+
+    if (val_b / val_a > 1 && update_state()) {
+        val_c = 3 * 22;
+        val_b = 3 + val_a;
     }
-}
 
-int diag(int a[][2], int r) {
-    return a[0][0] + a[r-1][1];
-}
+    if (val_a >= val_b) {
+        val_d = 100;
+    }
 
-int calc(int x, int y) {
-    return x * y - x;
-}
+    if (val_c % 2 == 0 || val_b % 2 == 0) {
+        val_c = 1 - 23;
+    }
 
-int main() {
-    printf("%d\n", 202342545);
+    if (val_a <= val_c) {
+        val_d = 150;
+    }
 
-    int a[3];
-    fill(a, 3, 5);
-    printf("%d\n", a[0] + a[2]);  
+    log(local_list1);
 
-    int b[2][2] = {{1, 2}, {3, 4}};
-    int d = diag(b, 2);
-    printf("%d\n", d);
-
-    int t = calc(6, 4);
-    printf("%d\n", t);
-
-    if (t > 10) {
-        printf("%d\n", t - 10);
+    if (val_d != 231) {
+        val_d = 123;
     } else {
-        printf("%d\n", 0);
+        val_d = 20000;
     }
 
-    int u = 1;
-    while (u <= 4) {
-        printf("%d\n", u);
-        u = u + 1;
+    log(local_list2);
+
+    int it = 5;
+    while (it > 0) {
+        it = it - 1;
+        if (it == 3) {
+            continue;
+        }
+        if (it == 4) {
+            break;
+        }
     }
 
-    printf("%d\n", k + b[1][0]);
+    if (!val_a) {
+        val_c = 999;
+    }
+
+    int score = (val_a + val_b) * val_c;
 
     return 0;
 }

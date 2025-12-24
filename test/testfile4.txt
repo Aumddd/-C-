@@ -1,27 +1,97 @@
-void f()
-{
-    printf("%d\n", -1);
-    return 0;
+const int arrr[2][2] = {{1, 2}, {3, 4}};
+int arr_1[1] = {12};
+int arr_2[3] = {5, 6, 7};
+int global_var = 0;
+const int N = 123;
+const int ARR[3] = {1, 2, 3}, BRR[2][2] = {{1, 2}, {3, 4}};
+int uninit;
+int global = 123;
+int arr[3] = {4, 5, 6}, brr[2][2] = {{1, 2}, {3, 4}};
+
+void doNothing() {
+    printf("test_text\n");
 }
+
+void func_test3(int a[]) {
+    printf("%d\n", a[0]);
+}
+
+void func(int a[]) {
+    printf("%d\n", a[0]);
+}
+
+void func_1(int a[]) {
+    printf("%d\n", a[0] % 6);
+}
+
+int twoParam(int a, int b) {
+    return a + b;
+}
+
+void emptyRet() {
+    return;
+}
+
 int main() {
     printf("202342545\n");
-    int ca = 2;
+    {;}
+    int x;
+    x = +-+1;
+	x = -+-1;
     int a = 5;
-    int b = 3;
+    int b = 10;
+    int c = 26;
+    int d = 190;
+    int e;
 
-    printf("%d\n", a + b * ca);
-    printf("%d\n", (a * b) / +ca);
+    e = getint();
 
-    int i = 0;
-    while (i < 2) {
-        printf("%d\n", i);
-        i = i + 1;
+    int z = 0;
+    int rs = 0;
+    int wrong = 0;
+    int result = 0;
+
+    const int no_use = 200;
+
+    if (a + b < 21) {
+        if (b - c > 12) {
+            if (d % c == 13) {
+                if (a / d >= 1 && d == 0) {
+                    if (b / d <= 12 || d / b >= 12) {
+                        if (d != 33) {
+                            result = a + b + c * d;
+                        }
+                    }
+                    else {
+                        result = 123;
+                    }
+                }
+            }
+        }
     }
 
-    printf("%d\n", a >= b);
-    printf("%d\n", a % b);
-    printf("%d\n", a == 5);
-    printf("%d\n", a != b);
-    f();
-    return 0;
+    doNothing();
+    func_test3(arr_1);   // Passing a complete array (arr_1) to func
+    func_test3(arr_2);   // Passing a complete array (arr_2) to func
+
+    twoParam(2,3);
+
+    int index = 5;
+    while (index > 0) {
+        index = index - 1;
+        if (index == 3) {
+            continue;
+        }
+        if (index == 4) {
+            break;
+        }
+    }
+
+    if (!a) {
+        c = 999;
+    }
+
+    int f = (a + b) * c;
+
+    return result;
 }

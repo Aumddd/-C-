@@ -1,48 +1,113 @@
-const int k = 2;
+const int arrr[2][2] = {{1, 2}, {3, 4}};
+int arr_1[1] = {12};
+int arr_2[3] = {5, 6, 7};
+int global_var = 0;
+const int N = 123;
+const int ARR[3] = {1, 2, 3}, BRR[2][2] = {{1, 2}, {3, 4}};
+int uninit;
+int global = 123;
+int arr[3] = {4, 5, 6}, brr[2][2] = {{1, 2}, {3, 4}};
 
-void fill(int a[], int n, int v) {
-    int i = 0;
-    while (i < n) {
-        a[i] = v + i;
-        i = i + 1;
-    }
+void func_test3(int a[]) {
+    printf("%d\n", a[0]);
 }
 
-int diag(int a[][2], int r) {
-    return a[0][0] + a[r-1][1];
+void doNothing() {
+    printf("this is nothing dude\n");
 }
 
-int calc(int x, int y) {
-    return x * y - x;
+int add(int a, int b){
+   return 0;
 }
 
-int main() {
-    printf("%d\n", 202342545);
+int getArr(int arr[][2]){
+   return 0;
+}
 
-    int a[3];
-    fill(a, 3, 5);
-    printf("%d\n", a[0] + a[2]);  
+int printArr(int arr[]){
+   return 0;
+}
 
-    int b[2][2] = {{1, 2}, {3, 4}};
-    int d = diag(b, 2);
-    printf("%d\n", d);
+void print(){
 
-    int t = calc(6, 4);
-    printf("%d\n", t);
+}
 
-    if (t > 10) {
-        printf("%d\n", t - 10);
-    } else {
-        printf("%d\n", 0);
+int func_test2() {
+    global_var = global_var + 1;
+    return 1;
+}
+
+int twoParam(int a, int b) {
+    return a + b;
+}
+
+void emptyRet() {
+    return;
+}
+
+int main () {
+    printf("202342545\n");
+    twoParam(2,3);
+    {;}
+    int x;
+    x = +-+1;
+	x = -+-1;
+    int a = 123;
+    a = 114514;
+    arr[0] = 1919810;
+    brr[0][0] = 114514;
+    int z = arr[0] % brr[0][0];
+    printf("pandora\n");
+
+
+    int a1 = 5;
+    int b = 10;
+    int c = 0;
+    int d = 3;
+
+    int e;
+
+    e = getint();
+
+    if (b / a1 > 1 && func_test2()) {
+        c = 3 * 22;
+        b = 3 + a1;
+    }
+    if (c % 2 == 0 || b % 2 == 0) {
+        c = 1 - 23;
+    }
+    if (a1 >= b) {
+        d = 100;
+    }
+    if (a1 <= c) {
+        d = 150;
+    }
+    if (d != 231) {
+        d = 123;
+    }
+    else {
+        d = 20000;
     }
 
-    int u = 1;
-    while (u <= 4) {
-        printf("%d\n", u);
-        u = u + 1;
+    func_test3(arr_1);   // Passing a complete array (arr_1) to func
+    func_test3(arr_2);   // Passing a complete array (arr_2) to func
+
+    int index = 5;
+    while (index > 0) {
+        index = index - 1;
+        if (index == 3) {
+            continue;
+        }
+        if (index == 4) {
+            break;
+        }
     }
 
-    printf("%d\n", k + b[1][0]);
+    if (!a) {
+        c = 999;
+    }
 
-    return 0;
+    int f = (a + b) * c;
+
+   return 0;
 }

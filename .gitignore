@@ -39,3 +39,12 @@
 
 # debug information files
 *.dwo
+
+.vs/
+x64/
+Debug/
+Release/
+*.opendb
+*.db-shm
+*.db-wal
+*.zip
