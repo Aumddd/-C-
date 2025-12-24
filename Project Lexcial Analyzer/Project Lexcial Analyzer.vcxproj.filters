@@ -24,12 +24,18 @@
     <ClCompile Include="Lexer.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="MipsGenerator.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Text Include="output.txt">
       <Filter>资源文件</Filter>
     </Text>
     <Text Include="testfile.txt">
+      <Filter>资源文件</Filter>
+    </Text>
+    <Text Include="mips.txt">
       <Filter>资源文件</Filter>
     </Text>
   </ItemGroup>
@@ -41,6 +47,12 @@
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="Parser.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="SymbolTable.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="MipsGenerator.h">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>

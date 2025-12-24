@@ -20,4 +20,15 @@ struct Token {
     int line;
 };
 
+enum Op {
+    OP_ADD, OP_SUB, OP_MUL, OP_DIV, OP_MOD,
+    OP_ASSIGN, OP_GETINT, OP_PRINT_STR, OP_PRINT_INT,
+    OP_LABEL, OP_GOTO, OP_RET
+};
+
+struct Quat {
+    Op op;
+    std::string res, arg1, arg2;
+};
+
 #endif

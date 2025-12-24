@@ -129,16 +129,20 @@
   <ItemGroup>
     <ClCompile Include="Compiler.cpp" />
     <ClCompile Include="Lexer.cpp" />
+    <ClCompile Include="MipsGenerator.cpp" />
     <ClCompile Include="Parser.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <Text Include="mips.txt" />
     <Text Include="output.txt" />
     <Text Include="testfile.txt" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Common.h" />
     <ClInclude Include="Lexer.h" />
+    <ClInclude Include="MipsGenerator.h" />
     <ClInclude Include="Parser.h" />
+    <ClInclude Include="SymbolTable.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
