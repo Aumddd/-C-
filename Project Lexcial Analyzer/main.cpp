@@ -7,12 +7,10 @@
 
 using namespace std;
 
-// 全局配置管理：方便打开或关闭输出功能
 namespace Config {
-    const bool ENABLE_LEXER_OUTPUT = true; // 设为 true 输出到文件，false 则关闭输出
+    const bool ENABLE_PARSER_OUTPUT = true;
 }
 
-// 词法单元类别码定义
 enum TokenType {
     IDENFR, INTCON, STRCON, MAINTK, CONSTTK, INTTK, BREAKTK, CONTINUETK,
     IFTK, ELSETK, NOT, AND, OR, WHILETK, GETINTTK, PRINTFTK, RETURNTK,
@@ -20,14 +18,6 @@ enum TokenType {
     ASSIGN, SEMICN, COMMA, LPARENT, RPARENT, LBRACK, RBRACK, LBRACE, RBRACE
 };
 
-// 关键字映射表
-map<string, TokenType> keywords = {
-    {"main", MAINTK}, {"const", CONSTTK}, {"int", INTTK}, {"break", BREAKTK},
-    {"continue", CONTINUETK}, {"if", IFTK}, {"else", ELSETK}, {"while", WHILETK},
-    {"getint", GETINTTK}, {"printf", PRINTFTK}, {"return", RETURNTK}, {"void", VOIDTK}
-};
-
-// 类别码字符串映射，用于结果输出
 string tokenTypeStrings[] = {
     "IDENFR", "INTCON", "STRCON", "MAINTK", "CONSTTK", "INTTK", "BREAKTK", "CONTINUETK",
     "IFTK", "ELSETK", "NOT", "AND", "OR", "WHILETK", "GETINTTK", "PRINTFTK", "RETURNTK",
@@ -38,147 +28,366 @@ string tokenTypeStrings[] = {
 struct Token {
     TokenType type;
     string value;
-    int line; // 记录单词所在的行号，为后续错误处理预留
+    int line;
 };
 
 class Lexer {
 private:
     string content;
-    int pos;
-    int cur_line;
+    int pos = 0;
+    int cur_line = 1;
     vector<Token> tokens;
+    map<string, TokenType> keywords;
 
-    // 跳过空白字符并处理单行(//)和多行(/* */)注释，同时更新行号
-    void skipWhitespaceAndComments() {
-        while (pos < content.length()) {
-            if (isspace(content[pos])) {
-                if (content[pos] == '\n') cur_line++;
-                pos++;
-            }
-            else if (content[pos] == '/' && pos + 1 < content.length()) {
-                if (content[pos + 1] == '/') { // 处理单行注释
-                    while (pos < content.length() && content[pos] != '\n') pos++;
-                }
-                else if (content[pos + 1] == '*') { // 处理多行注释
-                    pos += 2;
-                    while (pos + 1 < content.length() && !(content[pos] == '*' && content[pos + 1] == '/')) {
-                        if (content[pos] == '\n') cur_line++;
-                        pos++;
-                    }
-                    pos += 2; // 跳过 */
-                }
-                else break;
-            }
-            else break;
-        }
+public:
+    Lexer(string input) : content(input) {
+        keywords = {
+            {"main", MAINTK}, {"const", CONSTTK}, {"int", INTTK}, {"break", BREAKTK},
+            {"continue", CONTINUETK}, {"if", IFTK}, {"else", ELSETK}, {"while", WHILETK},
+            {"getint", GETINTTK}, {"printf", PRINTFTK}, {"return", RETURNTK}, {"void", VOIDTK}
+        };
     }
 
-    // 将识别到的单词及其行号存入 Token 序列
-    void addToken(TokenType type, string val) {
-        tokens.push_back({ type, val, cur_line });
+    void analyze() {
+        while (pos < content.length()) {
+            char ch = content[pos];
+            if (isspace(ch)) {
+                if (ch == '\n') cur_line++;
+                pos++;
+            }
+            else if (ch == '/' && pos + 1 < content.length() && content[pos + 1] == '/') {
+                while (pos < content.length() && content[pos] != '\n') pos++;
+            }
+            else if (ch == '/' && pos + 1 < content.length() && content[pos + 1] == '*') {
+                pos += 2;
+                while (pos + 1 < content.length() && !(content[pos] == '*' && content[pos + 1] == '/')) {
+                    if (content[pos] == '\n') cur_line++;
+                    pos++;
+                }
+                pos += 2;
+            }
+            else if (isalpha(ch) || ch == '_') {
+                string s;
+                while (pos < content.length() && (isalnum(content[pos]) || content[pos] == '_')) s += content[pos++];
+                if (keywords.count(s)) tokens.push_back({ keywords[s], s, cur_line });
+                else tokens.push_back({ IDENFR, s, cur_line });
+            }
+            else if (isdigit(ch)) {
+                string s;
+                while (pos < content.length() && isdigit(content[pos])) s += content[pos++];
+                tokens.push_back({ INTCON, s, cur_line });
+            }
+            else if (ch == '\"') {
+                string s; s += content[pos++];
+                while (pos < content.length() && content[pos] != '\"') s += content[pos++];
+                if (pos < content.length()) s += content[pos++];
+                tokens.push_back({ STRCON, s, cur_line });
+            }
+            else {
+                string op; op += ch; pos++;
+                if (pos < content.length() && ((ch == '!' || ch == '<' || ch == '>' || ch == '=') && content[pos] == '=')) op += content[pos++];
+                else if (pos < content.length() && (ch == '&' && content[pos] == '&')) op += content[pos++];
+                else if (pos < content.length() && (ch == '|' && content[pos] == '|')) op += content[pos++];
+                static map<string, TokenType> ops = {
+                    {"+",PLUS},{"-",MINU},{"*",MULT},{"/",DIV},{"%",MOD},{"<",LSS},{"<=",LEQ},
+                    {">",GRE},{">=",GEQ},{"==",EQL},{"!=",NEQ},{"!",NOT},{"&&",AND},{"||",OR},
+                    {"=",ASSIGN},{";",SEMICN},{",",COMMA},{"(",LPARENT},{")",RPARENT},
+                    {"[",LBRACK},{"]",RBRACK},{"{",LBRACE},{"}",RBRACE}
+                };
+                if (ops.count(op)) tokens.push_back({ ops[op], op, cur_line });
+            }
+        }
+    }
+    vector<Token>& getTokens() { return tokens; }
+};
+
+class Parser {
+private:
+    vector<Token> tokens;
+    int pos = 0;
+    ofstream& outfile;
+
+    Token peek(int offset = 0) {
+        if (pos + offset >= tokens.size()) return { VOIDTK, "", -1 };
+        return tokens[pos + offset];
+    }
+
+    void consume() {
+        if (Config::ENABLE_PARSER_OUTPUT) {
+            outfile << tokenTypeStrings[tokens[pos].type] << " " << tokens[pos].value << endl;
+        }
+        pos++;
+    }
+
+    void outputComp(string name) {
+        if (Config::ENABLE_PARSER_OUTPUT) {
+            if (name != "<BlockItem>" && name != "<Decl>" && name != "<BType>") {
+                outfile << name << endl;
+            }
+        }
     }
 
 public:
-    Lexer(string input) : content(input), pos(0), cur_line(1) {}
+    Parser(vector<Token>& t, ofstream& out) : tokens(t), outfile(out) {}
 
-    // 执行词法分析主循环，识别标识符、数值、字符串和运算符
-    void analyze() {
-        while (pos < content.length()) {
-            skipWhitespaceAndComments();
-            if (pos >= content.length()) break;
-
-            char ch = content[pos];
-            if (isalpha(ch) || ch == '_') { // 识别标识符或关键字
-                string s;
-                while (pos < content.length() && (isalnum(content[pos]) || content[pos] == '_')) {
-                    s += content[pos++];
-                }
-                if (keywords.count(s)) addToken(keywords[s], s);
-                else addToken(IDENFR, s);
+    void parseCompUnit() {
+        while (pos < tokens.size()) {
+            if (peek(0).type == CONSTTK) {
+                parseDecl();
             }
-            else if (isdigit(ch)) { // 识别十进制数值常量
-                string s;
-                while (pos < content.length() && isdigit(content[pos])) {
-                    s += content[pos++];
-                }
-                addToken(INTCON, s);
+            else if (peek(0).type == INTTK && peek(1).type == MAINTK) {
+                parseMainFuncDef();
             }
-            else if (ch == '\"') { // 识别格式字符串
-                string s;
-                s += content[pos++];
-                while (pos < content.length() && content[pos] != '\"') {
-                    if (content[pos] == '\n') cur_line++;
-                    s += content[pos++];
-                }
-                if (pos < content.length()) s += content[pos++];
-                addToken(STRCON, s);
+            else if (peek(0).type == INTTK && peek(1).type == IDENFR && peek(2).type != LPARENT) {
+                parseDecl();
             }
-            else { // 识别运算符和分界符
-                string op;
-                op += ch;
-                pos++;
-                // 处理双字符运算符如 <=, ==, &&, ||
-                if (ch == '!' || ch == '<' || ch == '>' || ch == '=' || ch == '&' || ch == '|') {
-                    if (pos < content.length() && (content[pos] == '=' || content[pos] == ch)) {
-                        op += content[pos++];
-                    }
-                }
-
-                if (op == "+") addToken(PLUS, op);
-                else if (op == "-") addToken(MINU, op);
-                else if (op == "*") addToken(MULT, op);
-                else if (op == "/") addToken(DIV, op);
-                else if (op == "%") addToken(MOD, op);
-                else if (op == "<") addToken(LSS, op);
-                else if (op == "<=") addToken(LEQ, op);
-                else if (op == ">") addToken(GRE, op);
-                else if (op == ">=") addToken(GEQ, op);
-                else if (op == "==") addToken(EQL, op);
-                else if (op == "!=") addToken(NEQ, op);
-                else if (op == "!") addToken(NOT, op);
-                else if (op == "&&") addToken(AND, op);
-                else if (op == "||") addToken(OR, op);
-                else if (op == "=") addToken(ASSIGN, op);
-                else if (op == ";") addToken(SEMICN, op);
-                else if (op == ",") addToken(COMMA, op);
-                else if (op == "(") addToken(LPARENT, op);
-                else if (op == ")") addToken(RPARENT, op);
-                else if (op == "[") addToken(LBRACK, op);
-                else if (op == "]") addToken(RBRACK, op);
-                else if (op == "{") addToken(LBRACE, op);
-                else if (op == "}") addToken(RBRACE, op);
+            else {
+                parseFuncDef();
             }
         }
+        outputComp("<CompUnit>");
     }
 
-    // 将分析结果按要求格式输出到指定文件流
-    void dump(ostream& out) {
-        for (const auto& t : tokens) {
-            out << tokenTypeStrings[t.type] << " " << t.value << endl;
+    void parseDecl() {
+        if (peek(0).type == CONSTTK) parseConstDecl();
+        else parseVarDecl();
+    }
+
+    void parseConstDecl() {
+        consume(); // const
+        consume(); // int
+        parseConstDef();
+        while (peek(0).type == COMMA) { consume(); parseConstDef(); }
+        consume(); // ;
+        outputComp("<ConstDecl>");
+    }
+
+    void parseConstDef() {
+        consume(); // ident
+        while (peek(0).type == LBRACK) { consume(); parseConstExp(); consume(); }
+        consume(); // =
+        parseConstInitVal();
+        outputComp("<ConstDef>");
+    }
+
+    void parseConstInitVal() {
+        if (peek(0).type == LBRACE) {
+            consume();
+            if (peek(0).type != RBRACE) {
+                parseConstInitVal();
+                while (peek(0).type == COMMA) { consume(); parseConstInitVal(); }
+            }
+            consume();
+        }
+        else parseConstExp();
+        outputComp("<ConstInitVal>");
+    }
+
+    void parseVarDecl() {
+        consume(); // int
+        parseVarDef();
+        while (peek(0).type == COMMA) { consume(); parseVarDef(); }
+        consume(); // ;
+        outputComp("<VarDecl>");
+    }
+
+    void parseVarDef() {
+        consume(); // ident
+        while (peek(0).type == LBRACK) { consume(); parseConstExp(); consume(); }
+        if (peek(0).type == ASSIGN) { consume(); parseInitVal(); }
+        outputComp("<VarDef>");
+    }
+
+    void parseInitVal() {
+        if (peek(0).type == LBRACE) {
+            consume();
+            if (peek(0).type != RBRACE) {
+                parseInitVal();
+                while (peek(0).type == COMMA) { consume(); parseInitVal(); }
+            }
+            consume();
+        }
+        else parseExp();
+        outputComp("<InitVal>");
+    }
+
+    void parseFuncDef() {
+        parseFuncType();
+        consume(); // ident
+        consume(); // (
+        if (peek(0).type != RPARENT) parseFuncFParams();
+        consume(); // )
+        parseBlock();
+        outputComp("<FuncDef>");
+    }
+
+    // --- 修改此处：不再在 main 前强行添加 FuncType 节点 ---
+    void parseMainFuncDef() {
+        consume(); // 消费 'int'，输出 INTTK int，但不输出 <FuncType>
+        consume(); // 消费 'main'，输出 MAINTK main
+        consume(); // (
+        consume(); // )
+        parseBlock();
+        outputComp("<MainFuncDef>");
+    }
+
+    void parseFuncType() {
+        consume(); // 消费 'int' 或 'void'
+        outputComp("<FuncType>");
+    }
+
+    void parseFuncFParams() {
+        parseFuncFParam();
+        while (peek(0).type == COMMA) { consume(); parseFuncFParam(); }
+        outputComp("<FuncFParams>");
+    }
+
+    void parseFuncFParam() {
+        consume(); // int
+        consume(); // ident
+        if (peek(0).type == LBRACK) {
+            consume(); consume(); // [ ]
+            while (peek(0).type == LBRACK) { consume(); parseConstExp(); consume(); }
+        }
+        outputComp("<FuncFParam>");
+    }
+
+    void parseBlock() {
+        consume(); // {
+        while (peek(0).type != RBRACE) parseBlockItem();
+        consume(); // }
+        outputComp("<Block>");
+    }
+
+    void parseBlockItem() {
+        if (peek(0).type == CONSTTK || peek(0).type == INTTK) parseDecl();
+        else parseStmt();
+    }
+
+    void parseStmt() {
+        if (peek(0).type == IFTK) {
+            consume(); consume(); parseCond(); consume(); parseStmt();
+            if (peek(0).type == ELSETK) { consume(); parseStmt(); }
+        }
+        else if (peek(0).type == WHILETK) {
+            consume(); consume(); parseCond(); consume(); parseStmt();
+        }
+        else if (peek(0).type == BREAKTK || peek(0).type == CONTINUETK) {
+            consume(); consume();
+        }
+        else if (peek(0).type == RETURNTK) {
+            consume(); if (peek(0).type != SEMICN) parseExp(); consume();
+        }
+        else if (peek(0).type == PRINTFTK) {
+            consume(); consume(); consume();
+            while (peek(0).type == COMMA) { consume(); parseExp(); }
+            consume(); consume();
+        }
+        else if (peek(0).type == LBRACE) {
+            parseBlock();
+        }
+        else if (peek(0).type == SEMICN) {
+            consume();
+        }
+        else {
+            int ptr = pos;
+            bool isAssign = false;
+            while (ptr < tokens.size() && tokens[ptr].type != SEMICN) {
+                if (tokens[ptr].type == ASSIGN) { isAssign = true; break; }
+                ptr++;
+            }
+            if (isAssign) {
+                parseLVal(); consume(); // =
+                if (peek(0).type == GETINTTK) { consume(); consume(); consume(); }
+                else parseExp();
+                consume();
+            }
+            else {
+                parseExp(); consume();
+            }
+        }
+        outputComp("<Stmt>");
+    }
+
+    void parseExp() { parseAddExp(); outputComp("<Exp>"); }
+    void parseCond() { parseLOrExp(); outputComp("<Cond>"); }
+    void parseLVal() {
+        consume(); // ident
+        while (peek(0).type == LBRACK) { consume(); parseExp(); consume(); }
+        outputComp("<LVal>");
+    }
+    void parsePrimaryExp() {
+        if (peek(0).type == LPARENT) { consume(); parseExp(); consume(); }
+        else if (peek(0).type == INTCON) parseNumber();
+        else parseLVal();
+        outputComp("<PrimaryExp>");
+    }
+    void parseNumber() { consume(); outputComp("<Number>"); }
+    void parseUnaryExp() {
+        if (peek(0).type == PLUS || peek(0).type == MINU || peek(0).type == NOT) {
+            parseUnaryOp(); parseUnaryExp();
+        }
+        else if (peek(0).type == IDENFR && peek(1).type == LPARENT) {
+            consume(); consume();
+            if (peek(0).type != RPARENT) parseFuncRParams();
+            consume();
+        }
+        else parsePrimaryExp();
+        outputComp("<UnaryExp>");
+    }
+    void parseUnaryOp() { consume(); outputComp("<UnaryOp>"); }
+    void parseFuncRParams() {
+        parseExp();
+        while (peek(0).type == COMMA) { consume(); parseExp(); }
+        outputComp("<FuncRParams>");
+    }
+    void parseMulExp() {
+        parseUnaryExp(); outputComp("<MulExp>");
+        while (peek(0).type == MULT || peek(0).type == DIV || peek(0).type == MOD) {
+            consume(); parseUnaryExp(); outputComp("<MulExp>");
         }
     }
+    void parseAddExp() {
+        parseMulExp(); outputComp("<AddExp>");
+        while (peek(0).type == PLUS || peek(0).type == MINU) {
+            consume(); parseMulExp(); outputComp("<AddExp>");
+        }
+    }
+    void parseRelExp() {
+        parseAddExp(); outputComp("<RelExp>");
+        while (peek(0).type == LSS || peek(0).type == LEQ || peek(0).type == GRE || peek(0).type == GEQ) {
+            consume(); parseAddExp(); outputComp("<RelExp>");
+        }
+    }
+    void parseEqExp() {
+        parseRelExp(); outputComp("<EqExp>");
+        while (peek(0).type == EQL || peek(0).type == NEQ) {
+            consume(); parseRelExp(); outputComp("<EqExp>");
+        }
+    }
+    void parseLAndExp() {
+        parseEqExp(); outputComp("<LAndExp>");
+        while (peek(0).type == AND) {
+            consume(); parseEqExp(); outputComp("<LAndExp>");
+        }
+    }
+    void parseLOrExp() {
+        parseLAndExp(); outputComp("<LOrExp>");
+        while (peek(0).type == OR) {
+            consume(); parseLAndExp(); outputComp("<LOrExp>");
+        }
+    }
+    void parseConstExp() { parseAddExp(); outputComp("<ConstExp>"); }
 };
 
-// 程序主入口：负责文件读写逻辑和调用词法分析器
 int main() {
     ifstream infile("testfile.txt");
+    ofstream outfile("output.txt");
     if (!infile.is_open()) return 1;
-
-    // 一次性读取文件内容到字符串
     string content((istreambuf_iterator<char>(infile)), istreambuf_iterator<char>());
-    infile.close();
-
     Lexer lexer(content);
     lexer.analyze();
-
-    // 根据配置决定是否生成输出文件
-    if (Config::ENABLE_LEXER_OUTPUT) {
-        ofstream outfile("output.txt");
-        if (outfile.is_open()) {
-            lexer.dump(outfile);
-            outfile.close();
-        }
-    }
-
+    Parser parser(lexer.getTokens(), outfile);
+    parser.parseCompUnit();
     return 0;
 }
