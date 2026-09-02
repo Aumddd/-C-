@@ -1,4 +1,4 @@
-#ifndef MIPSGENERATOR_H
+﻿#ifndef MIPSGENERATOR_H
 #define MIPSGENERATOR_H
 
 #include "Parser.h"

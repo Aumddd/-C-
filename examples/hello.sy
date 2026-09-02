@@ -1,0 +1,13 @@
+// hello.sy —— 支持子集内的“经典”示例：变量/常量/算术优先级/printf
+int main() {
+    int a;
+    int b;
+    const int C = 3;
+
+    a = 1 + 2 * 3;   // 乘法优先级高于加法：a = 7
+    b = a - C;       // b = 4
+
+    printf("b = ");
+    printf("%d\n", b);
+    return 0;
+}

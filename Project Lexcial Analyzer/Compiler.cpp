@@ -1,9 +1,9 @@
-#include <iostream>
+ï»¿#include <iostream>
 #include <fstream>
 #include <sstream>
 #include "Lexer.h"
 #include "Parser.h"
-#include "MipsGenerator.h" // °üº¬ĞÂÍ·ÎÄ¼ş
+#include "MipsGenerator.h" // åŒ…å«æ–°å¤´æ–‡ä»¶
 
 std::string tokenTypeStrings[] = {
     "IDENFR", "INTCON", "STRCON", "MAINTK", "CONSTTK", "INTTK", "BREAKTK", "CONTINUETK",
@@ -14,23 +14,23 @@ std::string tokenTypeStrings[] = {
 
 int main() {
     std::ifstream infile("testfile.txt");
-    std::ofstream outfile("output.txt"); // Ô­ÓĞµÄÓï·¨·ÖÎöÊä³ö
-    std::ofstream mipsfile("mips.txt");  // ĞÂÔöµÄ MIPS Êä³ö
+    std::ofstream outfile("output.txt"); // åŸæœ‰çš„è¯­æ³•åˆ†æè¾“å‡º
+    std::ofstream mipsfile("mips.txt");  // æ–°å¢çš„ MIPS è¾“å‡º
 
     if (!infile.is_open()) return 1;
 
     std::stringstream buffer;
     buffer << infile.rdbuf();
 
-    // 1. ´Ê·¨·ÖÎö
+    // 1. è¯æ³•åˆ†æ
     Lexer lexer(buffer.str());
     lexer.analyze();
 
-    // 2. Óï·¨·ÖÎö + ÓïÒå·ÖÎö£¨Éú³ÉËÄÔªÊ½ºÍ·ûºÅ±í£©
+    // 2. è¯­æ³•åˆ†æ + è¯­ä¹‰åˆ†æï¼ˆç”Ÿæˆå››å…ƒå¼å’Œç¬¦å·è¡¨ï¼‰
     Parser parser(lexer.getTokens(), outfile);
     parser.parseCompUnit();
 
-    // 3. ´úÂëÉú³É£¨´ÓËÄÔªÊ½µ½ MIPS£©
+    // 3. ä»£ç ç”Ÿæˆï¼ˆä»å››å…ƒå¼åˆ° MIPSï¼‰
     auto quats = parser.getQuats();
     auto symTable = parser.getSymTable();
     MipsGenerator::generate(quats, symTable, mipsfile);

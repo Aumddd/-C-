@@ -1,0 +1,15 @@
+// arith.sy —— 整数除法 / 取模 / 括号
+int main() {
+    int q;
+    int r;
+    int n;
+
+    q = 17 / 5;      // q = 3
+    r = 17 % 5;      // r = 2
+    n = (1 + 2) * (3 + 4); // n = 21
+
+    printf("%d\n", q);
+    printf("%d\n", r);
+    printf("%d\n", n);
+    return 0;
+}

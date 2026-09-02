@@ -48,3 +48,15 @@ Release/
 *.db-shm
 *.db-wal
 *.zip
+
+# 构建/调试产物
+*.user
+output.txt
+mips.txt
+testfile.txt
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+

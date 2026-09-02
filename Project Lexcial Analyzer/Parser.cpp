@@ -1,7 +1,7 @@
-#include "Parser.h"
+ï»¿#include "Parser.h"
 #include <iostream>
 
-// --- ¹¹ÔìÓë¸¨Öúº¯Êı ---
+// --- æ„é€ ä¸è¾…åŠ©å‡½æ•° ---
 Parser::Parser(std::vector<Token>& t, std::ofstream& out) : tokens(t), outfile(out) {}
 
 Token Parser::peek(int offset) {
@@ -15,28 +15,28 @@ void Parser::consume() {
 }
 
 void Parser::outputComp(std::string name) {
-    // ¹ıÂËµôÎÄ·¨ÒªÇó²»Êä³öµÄÖĞ¼ä·ÇÖÕ½á·û
+    // è¿‡æ»¤æ‰æ–‡æ³•è¦æ±‚ä¸è¾“å‡ºçš„ä¸­é—´éç»ˆç»“ç¬¦
     if (name != "<BlockItem>" && name != "<Decl>" && name != "<BType>") {
         outfile << name << std::endl;
     }
 }
 
-// --- ÓïÒå¶¯×÷¸¨Öúº¯Êı ---
+// --- è¯­ä¹‰åŠ¨ä½œè¾…åŠ©å‡½æ•° ---
 std::string Parser::newTemp() {
     std::string t = "temp_" + std::to_string(tempCount++);
-    addSymbol(t); // ÁÙÊ±±äÁ¿Ò²ÔÚÕ»ÖĞ·ÖÅä¿Õ¼ä
+    addSymbol(t); // ä¸´æ—¶å˜é‡ä¹Ÿåœ¨æ ˆä¸­åˆ†é…ç©ºé—´
     return t;
 }
 
 void Parser::addSymbol(std::string name) {
     if (symTable.find(name) == symTable.end()) {
-        // Ã¿¸ö int Õ¼ÓÃ 4 ×Ö½Ú£¬currentOffset ¼ÇÂ¼Ïà¶ÔÓÚÖ¡Ö¸ÕëµÄÆ«ÒÆ
+        // æ¯ä¸ª int å ç”¨ 4 å­—èŠ‚ï¼ŒcurrentOffset è®°å½•ç›¸å¯¹äºå¸§æŒ‡é’ˆçš„åç§»
         symTable[name] = { name, currentOffset };
         currentOffset -= 4;
     }
 }
 
-// --- Óï·¨/ÓïÒå·ÖÎöºËĞÄÂß¼­ ---
+// --- è¯­æ³•/è¯­ä¹‰åˆ†ææ ¸å¿ƒé€»è¾‘ ---
 
 void Parser::parseCompUnit() {
     while (pos < (int)tokens.size()) {
@@ -130,7 +130,7 @@ void Parser::parseStmt() {
         if (peek(0).type == COMMA) {
             consume();
             std::string var = parseExp();
-            // ÕÒµ½ %d µÄÎ»ÖÃ£¬²ğ·Ö×Ö·û´®
+            // æ‰¾åˆ° %d çš„ä½ç½®ï¼Œæ‹†åˆ†å­—ç¬¦ä¸²
             size_t pos_d = format.find("%d");
             if (pos_d != std::string::npos) {
                 std::string pre = format.substr(0, pos_d);
@@ -165,7 +165,7 @@ void Parser::parseStmt() {
     outputComp("<Stmt>");
 }
 
-// --- ±í´ïÊ½²¿·Ö£º·µ»Ø½á¹û±äÁ¿Ãû²¢Éú³ÉËÄÔªÊ½ ---
+// --- è¡¨è¾¾å¼éƒ¨åˆ†ï¼šè¿”å›ç»“æœå˜é‡åå¹¶ç”Ÿæˆå››å…ƒå¼ ---
 
 std::string Parser::parseExp() {
     std::string res = parseAddExp();
@@ -217,7 +217,7 @@ std::string Parser::parseUnaryExp() {
         else if (opType == PLUS) {
             res = operand;
         }
-        // NOT Ôİ²»´¦Àí£¬ÌâÄ¿ÒªÇó½öÉæ¼°»ù±¾ÔËËã
+        // NOT æš‚ä¸å¤„ç†ï¼Œé¢˜ç›®è¦æ±‚ä»…æ¶‰åŠåŸºæœ¬è¿ç®—
     }
     else {
         res = parsePrimaryExp();

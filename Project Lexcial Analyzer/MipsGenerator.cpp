@@ -1,4 +1,4 @@
-#include "MipsGenerator.h"
+ï»¿#include "MipsGenerator.h"
 #include <cctype>
 
 void MipsGenerator::generate(std::vector<Quat>& quats, std::map<std::string, Symbol>& symTable, std::ofstream& out) {
@@ -14,8 +14,8 @@ void MipsGenerator::generate(std::vector<Quat>& quats, std::map<std::string, Sym
     }
 
     out << "\n.text\n.globl main\nmain:\n";
-    out << "  move $fp, $sp\n"; // Ê¹ÓÃ fp ¼ÇÂ¼»ùÖ·
-    out << "  addiu $sp, $sp, -4000\n"; // Ô¤Áô´ó¿Õ¼ä
+    out << "  move $fp, $sp\n"; // ä½¿ç”¨ fp è®°å½•åŸºå€
+    out << "  addiu $sp, $sp, -4000\n"; // é¢„ç•™å¤§ç©ºé—´
 
     for (auto& q : quats) {
         auto load = [&](std::string reg, std::string val) {
@@ -38,8 +38,8 @@ void MipsGenerator::generate(std::vector<Quat>& quats, std::map<std::string, Sym
         case OP_GETINT: out << "  li $v0, 5\n  syscall\n  sw $v0, " << symTable[q.res].offset << "($fp)\n"; break;
         case OP_PRINT_STR: out << "  li $v0, 4\n  la $a0, " << strLabels[q.arg1] << "\n  syscall\n"; break;
         case OP_PRINT_INT: load("$a0", q.arg1); out << "  li $v0, 1\n  syscall\n"; break;
-        case OP_RET: out << "  li $v0, 10\n  syscall\n"; break; // ´¦Àí RET ÇÒ½â¾ö¾¯¸æ
-        case OP_LABEL: case OP_GOTO: break; // ´¦ÀíËùÓÐÃ¶¾ÙÏî£¬Ïû³ý¾¯¸æ
+        case OP_RET: out << "  li $v0, 10\n  syscall\n"; break; // å¤„ç† RET ä¸”è§£å†³è­¦å‘Š
+        case OP_LABEL: case OP_GOTO: break; // å¤„ç†æ‰€æœ‰æžšä¸¾é¡¹ï¼Œæ¶ˆé™¤è­¦å‘Š
         }
     }
     out << "  li $v0, 10\n  syscall\n";

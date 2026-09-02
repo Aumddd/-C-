@@ -1,9 +1,9 @@
-#include <map>
+ï»¿#include <map>
 #include <string>
 
 struct Symbol {
     std::string name;
-    int offset; // Ïà¶ÔÓÚ $sp µÄÆ«ÒÆ
+    int offset; // ç›¸å¯¹äº $sp çš„åç§»
 };
 
 class SymbolTable {
@@ -14,7 +14,7 @@ public:
     void add(std::string name) {
         if (table.find(name) == table.end()) {
             table[name] = { name, currentOffset };
-            currentOffset -= 4; // Ã¿¸ö int Õ¼ 4 ×Ö½Ú
+            currentOffset -= 4; // æ¯ä¸ª int å  4 å­—èŠ‚
         }
     }
     int getOffset(std::string name) { return table[name].offset; }

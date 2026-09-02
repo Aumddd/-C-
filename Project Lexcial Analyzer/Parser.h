@@ -1,4 +1,4 @@
-#ifndef PARSER_H
+ï»¿#ifndef PARSER_H
 #define PARSER_H
 
 #include "Common.h"
@@ -6,7 +6,7 @@
 #include <vector>
 #include <map>
 
-// ¼òµ¥µÄ·ûºÅÏî£¬¼ÇÂ¼Æ«ÒÆÁ¿
+// ç®€å•çš„ç¬¦å·é¡¹ï¼Œè®°å½•åç§»é‡
 struct Symbol {
     std::string name;
     int offset;
@@ -18,20 +18,20 @@ private:
     int pos = 0;
     std::ofstream& outfile;
 
-    // --- ĞÂÔöÓïÒå·ÖÎö³ÉÔ± ---
+    // --- æ–°å¢è¯­ä¹‰åˆ†ææˆå‘˜ ---
     std::vector<Quat> quats;
     std::map<std::string, Symbol> symTable;
     int currentOffset = 0;
     int tempCount = 0;
 
-    // ¸¨Öúº¯Êı
+    // è¾…åŠ©å‡½æ•°
     Token peek(int offset = 0);
     void consume();
     void outputComp(std::string name);
 
-    // Éú³ÉÁÙÊ±±äÁ¿Ãû
+    // ç”Ÿæˆä¸´æ—¶å˜é‡å
     std::string newTemp();
-    // ×¢²á±äÁ¿µ½·ûºÅ±í²¢·ÖÅäÕ»Æ«ÒÆ
+    // æ³¨å†Œå˜é‡åˆ°ç¬¦å·è¡¨å¹¶åˆ†é…æ ˆåç§»
     void addSymbol(std::string name);
 
 public:
@@ -41,7 +41,7 @@ public:
     void parseDecl();
     void parseConstDecl();
     void parseConstDef();
-    void parseConstInitVal(std::string name); // ´«Èë±äÁ¿ÃûÓÃÓÚ¸³Öµ
+    void parseConstInitVal(std::string name); // ä¼ å…¥å˜é‡åç”¨äºèµ‹å€¼
     void parseVarDecl();
     void parseVarDef();
     void parseInitVal(std::string name);
@@ -51,7 +51,7 @@ public:
     void parseBlockItem();
     void parseStmt();
 
-    // --- ±í´ïÊ½º¯ÊıÏÖÔÚ·µ»Ø½á¹ûËùÔÚµÄ±äÁ¿Ãû ---
+    // --- è¡¨è¾¾å¼å‡½æ•°ç°åœ¨è¿”å›ç»“æœæ‰€åœ¨çš„å˜é‡å ---
     std::string parseExp();
     std::string parseAddExp();
     std::string parseMulExp();
@@ -60,7 +60,7 @@ public:
     std::string parseLVal();
     std::string parseNumber();
 
-    // ÆäËû¸¨Öú½âÎö
+    // å…¶ä»–è¾…åŠ©è§£æ
     void parseCond();
     void parseLOrExp();
     void parseLAndExp();
@@ -68,7 +68,7 @@ public:
     void parseRelExp();
     std::string parseUnaryOp();
 
-    // »ñÈ¡Éú³ÉµÄÖĞ¼ä´úÂë¹© Generator Ê¹ÓÃ
+    // è·å–ç”Ÿæˆçš„ä¸­é—´ä»£ç ä¾› Generator ä½¿ç”¨
     std::vector<Quat> getQuats() { return quats; }
     std::map<std::string, Symbol> getSymTable() { return symTable; }
 };

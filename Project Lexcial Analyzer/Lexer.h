@@ -1,4 +1,4 @@
-#ifndef LEXER_H
+ï»¿#ifndef LEXER_H
 #define LEXER_H
 
 #include "Common.h"
@@ -8,12 +8,12 @@
 
 class Lexer {
 private:
-    std::string content;  // ÉùÃ÷±äÁ¿
+    std::string content;  // å£°æ˜å˜é‡
     int pos;
     std::vector<Token> tokens;
     std::map<std::string, TokenType> keywords;
 
-    void skipWhitespaceAndComments(); // ÉùÃ÷ÄÚ²¿º¯Êı
+    void skipWhitespaceAndComments(); // å£°æ˜å†…éƒ¨å‡½æ•°
 
 public:
     Lexer(std::string input);

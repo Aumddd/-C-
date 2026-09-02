@@ -1,8 +1,8 @@
-#include "Lexer.h"
+ï»¿#include "Lexer.h"
 #include <cctype>
 #include <iostream>
 
-// ¹¹Ôìº¯Êı£º³õÊ¼»¯³ÉÔ±±äÁ¿²¢¼ÓÔØ¹Ø¼ü×Ö±í
+// æ„é€ å‡½æ•°ï¼šåˆå§‹åŒ–æˆå‘˜å˜é‡å¹¶åŠ è½½å…³é”®å­—è¡¨
 Lexer::Lexer(std::string input) : content(input), pos(0) {
     keywords = {
         {"main", MAINTK}, {"const", CONSTTK}, {"int", INTTK}, {"break", BREAKTK},
@@ -11,7 +11,7 @@ Lexer::Lexer(std::string input) : content(input), pos(0) {
     };
 }
 
-// Ìø¹ı¿Õ°××Ö·û¡¢µ¥ĞĞ×¢ÊÍ (//) ºÍ¶àĞĞ×¢ÊÍ (/* ... */)
+// è·³è¿‡ç©ºç™½å­—ç¬¦ã€å•è¡Œæ³¨é‡Š (//) å’Œå¤šè¡Œæ³¨é‡Š (/* ... */)
 void Lexer::skipWhitespaceAndComments() {
     while (pos < content.length()) {
         if (isspace(content[pos])) {
@@ -19,16 +19,16 @@ void Lexer::skipWhitespaceAndComments() {
         }
         else if (content[pos] == '/' && pos + 1 < content.length()) {
             if (content[pos + 1] == '/') {
-                // Ìø¹ıµ¥ĞĞ×¢ÊÍ
+                // è·³è¿‡å•è¡Œæ³¨é‡Š
                 while (pos < content.length() && content[pos] != '\n') pos++;
             }
             else if (content[pos + 1] == '*') {
-                // Ìø¹ı¶àĞĞ×¢ÊÍ
+                // è·³è¿‡å¤šè¡Œæ³¨é‡Š
                 pos += 2;
                 while (pos + 1 < content.length() && !(content[pos] == '*' && content[pos + 1] == '/')) {
                     pos++;
                 }
-                pos += 2; // Ìø¹ı×îºóÁ½¸ö×Ö·û '*/'
+                pos += 2; // è·³è¿‡æœ€åä¸¤ä¸ªå­—ç¬¦ '*/'
             }
             else break;
         }
@@ -36,7 +36,7 @@ void Lexer::skipWhitespaceAndComments() {
     }
 }
 
-// ºËĞÄÉ¨ÃèÂß¼­
+// æ ¸å¿ƒæ‰«æé€»è¾‘
 void Lexer::analyze() {
     while (pos < content.length()) {
         skipWhitespaceAndComments();
@@ -44,7 +44,7 @@ void Lexer::analyze() {
 
         char ch = content[pos];
 
-        // 1. Ê¶±ğ±êÊ¶·ûºÍ¹Ø¼ü×Ö
+        // 1. è¯†åˆ«æ ‡è¯†ç¬¦å’Œå…³é”®å­—
         if (isalpha(ch) || ch == '_') {
             std::string s;
             while (pos < content.length() && (isalnum(content[pos]) || content[pos] == '_')) {
@@ -53,7 +53,7 @@ void Lexer::analyze() {
             if (keywords.count(s)) tokens.push_back({ keywords[s], s });
             else tokens.push_back({ IDENFR, s });
         }
-        // 2. Ê¶±ğÕûÊı³£Á¿ (INTCON)
+        // 2. è¯†åˆ«æ•´æ•°å¸¸é‡ (INTCON)
         else if (isdigit(ch)) {
             std::string s;
             while (pos < content.length() && isdigit(content[pos])) {
@@ -61,7 +61,7 @@ void Lexer::analyze() {
             }
             tokens.push_back({ INTCON, s });
         }
-        // 3. Ê¶±ğ¸ñÊ½»¯×Ö·û´® (STRCON)
+        // 3. è¯†åˆ«æ ¼å¼åŒ–å­—ç¬¦ä¸² (STRCON)
         else if (ch == '\"') {
             std::string s;
             s += content[pos++];
@@ -71,13 +71,13 @@ void Lexer::analyze() {
             if (pos < content.length()) s += content[pos++];
             tokens.push_back({ STRCON, s });
         }
-        // 4. Ê¶±ğÔËËã·ûºÍ·Ö½ç·û
+        // 4. è¯†åˆ«è¿ç®—ç¬¦å’Œåˆ†ç•Œç¬¦
         else {
             std::string op;
             op += ch;
             pos++;
 
-            // ´¦ÀíË«×Ö·ûÔËËã·û (Èç <=, ==, &&, || µÈ)
+            // å¤„ç†åŒå­—ç¬¦è¿ç®—ç¬¦ (å¦‚ <=, ==, &&, || ç­‰)
             if (ch == '!' || ch == '<' || ch == '>' || ch == '=' || ch == '&' || ch == '|') {
                 if (pos < content.length() && (content[pos] == '=' || (content[pos] == ch && (ch == '&' || ch == '|')))) {
                     op += content[pos++];
@@ -111,7 +111,7 @@ void Lexer::analyze() {
     }
 }
 
-// ·µ»ØÊ¶±ğµ½µÄËùÓĞ Token ĞòÁĞ
+// è¿”å›è¯†åˆ«åˆ°çš„æ‰€æœ‰ Token åºåˆ—
 std::vector<Token>& Lexer::getTokens() {
     return tokens;
 }
